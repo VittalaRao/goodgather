@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Loyalty programs | GoodGather</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/goodgather.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<main class="container gg-main">
+    <div class="gg-page-head">
+        <div class="gg-kicker">Admin workspace</div>
+        <h1>Loyalty programs</h1>
+        <p class="gg-lead">Configure and review business reward rules.</p>
+    </div>
+    <div class="alert alert-success" th:if="${saved}">Loyalty program saved.</div>
+    <div class="alert alert-warning" th:if="${duplicate}">This merchant already has a loyalty program.</div>
+    <div class="row g-4">
+        <section class="col-lg-5">
+    <div class="card"><div class="card-body">
+            <h2 class="h4 mb-4">Create a program</h2>
+            <form th:action="@{/loyalty-programs}" th:object="${program}" method="post">
+                <div class="mb-3">
+                    <label for="merchantId" class="form-label">Merchant</label>
+                    <select id="merchantId" class="form-select" th:field="*{merchantId}" required>
+                        <option value="">Select a merchant</option>
+                        <option th:each="merchant : ${merchants}" th:value="${merchant.id}" th:text="${merchant.name}"></option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="pointsPer100Rupees" class="form-label">Points earned per ₹100 spent</label>
+                    <input id="pointsPer100Rupees" class="form-control" type="number" th:field="*{pointsPer100Rupees}" min="1" required>
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="rewardName" class="form-label">Reward</label>
+                    <input id="rewardName" class="form-control" th:field="*{rewardName}" required>
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="pointsRequired" class="form-label">Points needed for reward</label>
+                    <input id="pointsRequired" class="form-control" type="number" th:field="*{pointsRequired}" min="1" required>
+                    
+                </div>
+                <div class="form-check mb-4">
+                    <input id="active" type="checkbox" class="form-check-input" th:field="*{active}">
+                    <label for="active" class="form-check-label">Program is active</label>
+                </div>
+                <button class="btn btn-dark" type="submit">Save program</button>
+            </form>
+    </div></div>
+        </section>
+        <section class="col-lg-7">
+            <h2 class="h4 mb-3">Current programs</h2>
+            <p class="text-secondary" th:if="${#lists.isEmpty(programs)}">No loyalty programs have been created yet.</p>
+            <article class="card mb-3" th:each="item : ${programs}"><div class="card-body">
+                <h3 class="h5" th:text="${item.rewardName}"></h3>
+                <p class="text-secondary mb-2">Merchant ID <span th:text="${item.merchantId}"></span></p>
+                <p class="mb-2">Earns <strong th:text="${item.pointsPer100Rupees}"></strong> points per ₹100 · Reward costs <strong th:text="${item.pointsRequired}"></strong> points</p>
+                <span class="badge text-bg-success" th:if="${item.active}">Active</span>
+                <span class="badge text-bg-secondary" th:unless="${item.active}">Paused</span>
+            </div></article>
+        </section>
+    </div>
+</main>
+</body>
+</html>

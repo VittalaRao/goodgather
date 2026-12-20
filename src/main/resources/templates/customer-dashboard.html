@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My dashboard | GoodGather</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/goodgather.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header('customer')}"></header>
+<main class="container gg-main">
+    <div class="gg-page-head">
+        <div class="gg-kicker">Customer dashboard</div>
+        <h1>Your rewards</h1>
+        <p class="gg-lead">Signed in as <strong th:text="${email}"></strong></p>
+        <a class="btn btn-dark mt-3" th:href="@{/customer/programs}">Explore programs</a>
+    </div>
+    <div class="alert alert-info" th:if="${#lists.isEmpty(memberships)}">You haven’t joined any programs yet. Explore programs to get started.</div>
+    <div class="row g-4">
+        <div class="col-lg-6" th:each="membership : ${memberships}">
+            <article class="card h-100"><div class="card-body"
+                 th:with="program=${programsById[membership.loyaltyProgramId]}">
+                <div class="gg-kicker" th:text="${merchantNamesByProgramId[membership.loyaltyProgramId]} ?: 'Local business'"></div>
+                <h2 class="h4" th:if="${program != null}" th:text="${program.rewardName}"></h2>
+                <p class="mb-1">Points balance <strong class="fs-3 ms-2" th:text="${membership.pointsBalance}">0</strong></p>
+                <p class="text-secondary" th:if="${program != null}">Reward available at <strong th:text="${program.pointsRequired}"></strong> points</p>
+                <hr>
+                <h3 class="h6">Points history</h3>
+                <p class="text-secondary" th:if="${membership.transactions == null or #lists.isEmpty(membership.transactions)}">No points activity yet.</p>
+                <ul class="list-group list-group-flush" th:if="${membership.transactions != null}">
+                    <li class="list-group-item px-0" th:each="transaction : ${membership.transactions}">
+                        <div class="d-flex justify-content-between gap-2">
+                            <span th:text="${transaction.description}"></span>
+                            <strong class="text-success" th:if="${transaction.type == 'EARNED'}">+<span th:text="${transaction.points}"></span></strong>
+                            <strong class="text-danger" th:if="${transaction.type == 'REDEEMED'}">−<span th:text="${transaction.points}"></span></strong>
+                        </div>
+                        <small class="text-secondary" th:text="${transaction.createdAt}"></small>
+                    </li>
+                </ul>
+            </div></article>
+        </div>
+    </div>
+</main>
+</body>
+</html>

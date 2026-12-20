@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account | GoodGather</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/goodgather.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header('public')}"></header>
+<main class="container gg-main">
+    <div class="gg-form-wrap">
+    <div class="gg-page-head">
+        <div class="gg-kicker">Customer account</div>
+        <h1>Join GoodGather</h1>
+        <p class="gg-lead">Create an account to collect rewards from local businesses.</p>
+    </div>
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="card"><div class="card-body">
+            <form th:action="@{/register}" th:object="${registrationForm}" method="post">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input id="name" class="form-control" type="text" th:field="*{name}" autocomplete="name" required>
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email" class="form-control" type="email" th:field="*{email}" autocomplete="email" required>
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input id="password" class="form-control" type="password" th:field="*{password}" autocomplete="new-password" minlength="8" required>
+                    <div class="form-text">Use at least 8 characters.</div>
+                </div>
+                <button class="btn btn-dark w-100" type="submit">Create account</button>
+            </form>
+            <p class="text-center mt-3 mb-0">Already registered? <a th:href="@{/login}">Sign in</a></p>
+    </div></div>
+    </div>
+</main>
+</body>
+</html>

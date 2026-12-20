@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="gg-topbar" th:fragment="header(section)">
+    <nav class="container gg-nav" aria-label="Main navigation">
+        <a class="gg-brand" th:href="@{/}"><span class="gg-mark" aria-hidden="true">G</span> GoodGather</a>
+        <div class="gg-links">
+            <a th:if="${section == 'public'}" th:href="@{/login}">Sign in</a>
+            <a class="btn btn-dark" th:if="${section == 'public'}" th:href="@{/register}">Create account</a>
+            <a th:if="${section == 'customer'}" th:href="@{/customer/dashboard}">Dashboard</a>
+            <a th:if="${section == 'customer'}" th:href="@{/customer/programs}">Explore</a>
+            <a th:if="${section == 'merchant'}" th:href="@{/merchant/program}">Dashboard</a>
+            <a th:if="${section == 'merchant'}" th:href="@{/merchant/purchases}">Purchases</a>
+            <a th:if="${section == 'merchant'}" th:href="@{/merchant/redemptions}">Redemptions</a>
+            <a th:if="${section == 'admin'}" th:href="@{/merchants}">Businesses</a>
+            <a th:if="${section == 'admin'}" th:href="@{/loyalty-programs}">Programs</a>
+            <a th:if="${section == 'admin'}" th:href="@{/admin/merchant-accounts}">Accounts</a>
+            <form th:if="${section != 'public'}" th:action="@{/logout}" method="post">
+                <button class="btn btn-outline-secondary" type="submit">Sign out</button>
+            </form>
+        </div>
+    </nav>
+</header>
+</body>
+</html>

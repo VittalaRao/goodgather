@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Merchant accounts | GoodGather</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/goodgather.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<main class="container gg-main">
+    <div class="gg-form-wrap">
+    <div class="gg-page-head">
+        <div class="gg-kicker">Admin workspace</div>
+        <h1>Create merchant account</h1>
+        <p class="gg-lead">Link a merchant login to an existing business.</p>
+    </div>
+    <div class="alert alert-success" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="card"><div class="card-body">
+            <form th:action="@{/admin/merchant-accounts}" th:object="${merchantAccountForm}" method="post">
+                <div class="mb-3">
+                    <label for="merchantId" class="form-label">Select business</label>
+                    <select id="merchantId" class="form-select" th:field="*{merchantId}" required>
+                        <option value="">Choose a business</option>
+                        <option th:each="merchant : ${merchants}" th:value="${merchant.id}" th:text="${merchant.name}"></option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Merchant account name</label>
+                    <input id="name" class="form-control" type="text" th:field="*{name}" required>
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email" class="form-control" type="email" th:field="*{email}" required>
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input id="password" class="form-control" name="password" type="password" autocomplete="new-password" minlength="8" required>
+                    <div class="form-text">Use at least 8 characters.</div>
+                </div>
+                <button class="btn btn-dark w-100" type="submit">Create merchant account</button>
+            </form>
+    </div></div>
+    </div>
+</main>
+</body>
+</html>

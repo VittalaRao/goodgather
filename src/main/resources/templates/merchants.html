@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Businesses | GoodGather</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/goodgather.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<main class="container gg-main">
+    <div class="gg-page-head">
+        <div class="gg-kicker">Admin workspace</div>
+        <h1>Businesses</h1>
+        <p class="gg-lead">Add and manage participating local businesses.</p>
+    </div>
+    <div class="row g-4">
+        <section class="col-lg-5">
+    <div class="card"><div class="card-body">
+            <h2 class="h4 mb-4">Add a business</h2>
+            <form th:action="@{/merchants}" th:object="${merchant}" method="post">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Business name</label>
+                    <input id="name" class="form-control" th:field="*{name}" required>
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <input id="category" class="form-control" th:field="*{category}" required>
+                    
+                </div>
+                <button class="btn btn-dark" type="submit">Save business</button>
+            </form>
+    </div></div>
+        </section>
+        <section class="col-lg-7">
+            <h2 class="h4 mb-3">Participating businesses</h2>
+            <p class="text-secondary" th:if="${#lists.isEmpty(merchants)}">No businesses have been added yet.</p>
+            <ul class="list-group" th:unless="${#lists.isEmpty(merchants)}">
+                <li class="list-group-item d-flex justify-content-between gap-2" th:each="savedMerchant : ${merchants}">
+                    <strong th:text="${savedMerchant.name}"></strong>
+                    <span class="text-secondary" th:text="${savedMerchant.category}"></span>
+                </li>
+            </ul>
+        </section>
+    </div>
+</main>
+</body>
+</html>
