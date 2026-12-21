@@ -19,6 +19,9 @@ public class Membership {
     private int pointsBalance;
     private Instant joinedAt;
 
+    private String merchantCustomerName;
+    private String customerNote;
+
     private List<PointsTransaction> transactions = new ArrayList<>();
 
     public Membership() {
@@ -63,6 +66,11 @@ public class Membership {
     public void setJoinedAt(Instant joinedAt) {
         this.joinedAt = joinedAt;
     }
+
+    public String getMerchantCustomerName() { return merchantCustomerName; }
+    public void setMerchantCustomerName(String merchantCustomerName) { this.merchantCustomerName = merchantCustomerName; }
+    public String getCustomerNote() { return customerNote; }
+    public void setCustomerNote(String customerNote) { this.customerNote = customerNote; }
 
     public List<PointsTransaction> getTransactions() {
         return transactions;

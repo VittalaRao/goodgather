@@ -43,7 +43,9 @@ public class SecurityConfig {
                         .requestMatchers("/merchant/**").hasRole("MERCHANT")
                         .anyRequest().authenticated()
                 )
-                .formLogin(form -> form.loginPage("/login").permitAll())
+                .formLogin(form -> form.loginPage("/login")
+                        .successHandler(new RoleBasedAuthenticationSuccessHandler())
+                        .permitAll())
                 .logout(Customizer.withDefaults());
 
         return http.build();

@@ -9,12 +9,15 @@
             <a class="btn btn-dark" th:if="${section == 'public'}" th:href="@{/register}">Create account</a>
             <a th:if="${section == 'customer'}" th:href="@{/customer/dashboard}">Dashboard</a>
             <a th:if="${section == 'customer'}" th:href="@{/customer/programs}">Explore</a>
-            <a th:if="${section == 'merchant'}" th:href="@{/merchant/program}">Dashboard</a>
+            <a th:if="${section == 'merchant'}" th:href="@{/merchant/dashboard}">Dashboard</a>
             <a th:if="${section == 'merchant'}" th:href="@{/merchant/purchases}">Purchases</a>
             <a th:if="${section == 'merchant'}" th:href="@{/merchant/redemptions}">Redemptions</a>
+            <a th:if="${section == 'merchant'}" th:href="@{/merchant/customers}">Customers</a>
+            <a th:if="${section == 'admin'}" th:href="@{/admin/dashboard}">Dashboard</a>
             <a th:if="${section == 'admin'}" th:href="@{/merchants}">Businesses</a>
             <a th:if="${section == 'admin'}" th:href="@{/loyalty-programs}">Programs</a>
             <a th:if="${section == 'admin'}" th:href="@{/admin/merchant-accounts}">Accounts</a>
+            <a th:if="${section == 'admin'}" th:href="@{/admin/customers}">Customers</a>
             <form th:if="${section != 'public'}" th:action="@{/logout}" method="post">
                 <button class="btn btn-outline-secondary" type="submit">Sign out</button>
             </form>

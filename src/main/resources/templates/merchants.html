@@ -15,6 +15,8 @@
         <h1>Businesses</h1>
         <p class="gg-lead">Add and manage participating local businesses.</p>
     </div>
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
     <div class="row g-4">
         <section class="col-lg-5">
     <div class="card"><div class="card-body">
@@ -38,9 +40,18 @@
             <h2 class="h4 mb-3">Participating businesses</h2>
             <p class="text-secondary" th:if="${#lists.isEmpty(merchants)}">No businesses have been added yet.</p>
             <ul class="list-group" th:unless="${#lists.isEmpty(merchants)}">
-                <li class="list-group-item d-flex justify-content-between gap-2" th:each="savedMerchant : ${merchants}">
-                    <strong th:text="${savedMerchant.name}"></strong>
-                    <span class="text-secondary" th:text="${savedMerchant.category}"></span>
+                <li class="list-group-item" th:each="savedMerchant : ${merchants}">
+                    <form class="row g-2 align-items-end" th:action="@{/merchants/{id}/update(id=${savedMerchant.id})}" method="post">
+                        <div class="col-md-5">
+                            <label class="form-label" th:for="|name-${savedMerchant.id}|">Business name</label>
+                            <input class="form-control" th:id="|name-${savedMerchant.id}|" name="name" th:value="${savedMerchant.name}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" th:for="|category-${savedMerchant.id}|">Category</label>
+                            <input class="form-control" th:id="|category-${savedMerchant.id}|" name="category" th:value="${savedMerchant.category}" required>
+                        </div>
+                        <div class="col-md-3"><button class="btn btn-outline-dark w-100" type="submit">Save changes</button></div>
+                    </form>
                 </li>
             </ul>
         </section>

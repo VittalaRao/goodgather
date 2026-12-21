@@ -46,7 +46,7 @@ public class MerchantPortalController {
                         new ResponseStatusException(HttpStatus.FORBIDDEN));
     }
 
-    @GetMapping("/merchant/program")
+    @GetMapping({"/merchant/dashboard", "/merchant/program"})
     public String showProgram(Authentication authentication, Model model) {
         Merchant merchant = requireMerchant(authentication);
 

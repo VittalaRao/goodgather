@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin dashboard | GoodGather</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/goodgather.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header('admin')}"></header>
+<main class="container gg-main">
+    <div class="gg-page-head">
+        <div class="gg-kicker">Admin workspace</div>
+        <h1>Admin dashboard</h1>
+        <p class="gg-lead">Manage businesses, loyalty programs and merchant accounts.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-dark" th:href="@{/merchants}">Businesses</a>
+        <a class="btn btn-outline-dark" th:href="@{/loyalty-programs}">Programs</a>
+        <a class="btn btn-outline-dark" th:href="@{/admin/merchant-accounts}">Merchant accounts</a>
+        <a class="btn btn-outline-dark" th:href="@{/admin/customers}">Customers</a>
+    </div>
+</main>
+</body>
+</html>
